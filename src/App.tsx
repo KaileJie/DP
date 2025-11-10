@@ -21,11 +21,11 @@ function App() {
     try {
       // 验证输入
       if (heroCards.length !== 2) {
-        throw new Error('英雄底牌必须是2张');
+        throw new Error('需要选择2张底牌哦～');
       }
 
       if (communityCards.length > 5) {
-        throw new Error('公共牌最多5张');
+        throw new Error('公共牌最多5张呢～');
       }
 
       // 检查重复
@@ -33,7 +33,7 @@ function App() {
       const cardCodes = allCards.map(c => c.code);
       const uniqueCodes = new Set(cardCodes);
       if (cardCodes.length !== uniqueCodes.size) {
-        throw new Error('存在重复的牌面');
+        throw new Error('有重复的牌面啦～');
       }
 
       // 使用 setTimeout 让 UI 更新，然后执行模拟
@@ -56,37 +56,43 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50">
-      {/* 背景装饰 */}
+    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50">
+      {/* 可爱的背景装饰 */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-indigo-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
-        <div className="absolute -bottom-8 left-1/2 w-96 h-96 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+        <div className="absolute -bottom-8 left-1/2 w-96 h-96 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
+        {/* 可爱的星星装饰 */}
+        <div className="absolute top-20 left-10 text-4xl animate-bounce" style={{ animationDuration: '3s' }}>✨</div>
+        <div className="absolute top-40 right-20 text-3xl animate-bounce" style={{ animationDuration: '2.5s', animationDelay: '1s' }}>⭐</div>
+        <div className="absolute bottom-20 left-20 text-3xl animate-bounce" style={{ animationDuration: '2s', animationDelay: '0.5s' }}>💫</div>
       </div>
 
       <div className="relative container mx-auto px-4 py-8 max-w-7xl">
         <header className="text-center mb-10">
-          <div className="inline-block mb-4">
-            <div className="text-6xl mb-2">🃏</div>
+          <div className="inline-block mb-4 animate-bounce" style={{ animationDuration: '2s' }}>
+            <div className="text-7xl mb-2">🔮</div>
           </div>
-          <h1 className="text-5xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-3">
-            德州扑克胜率计算器
+          <h1 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 bg-clip-text text-transparent mb-3 drop-shadow-lg">
+            🎀 扑克小精灵 🎀
           </h1>
-          <p className="text-gray-600 text-lg">
-            使用蒙特卡洛模拟精确计算你的手牌胜率
+          <p className="text-gray-600 text-lg md:text-xl flex items-center justify-center gap-2">
+            <span>✨</span>
+            <span>使用魔法计算你的手牌胜率</span>
+            <span>✨</span>
           </p>
         </header>
 
         {error && (
-          <div className="mb-6 mx-auto max-w-2xl p-4 bg-red-50 border-2 border-red-300 text-red-700 rounded-xl shadow-lg flex items-center gap-3 animate-shake">
-            <div className="flex-shrink-0 w-6 h-6 bg-red-500 rounded-full flex items-center justify-center text-white font-bold">
-              !
+          <div className="mb-6 mx-auto max-w-2xl p-4 bg-red-50 border-2 border-red-300 text-red-700 rounded-3xl shadow-lg flex items-center gap-3 animate-shake">
+            <div className="flex-shrink-0 w-8 h-8 bg-red-400 rounded-full flex items-center justify-center text-white font-bold text-lg">
+              😢
             </div>
-            <span>{error}</span>
+            <span className="font-medium">{error}</span>
           </div>
         )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
           <InputPanel
             numPlayers={numPlayers}
             setNumPlayers={setNumPlayers}
